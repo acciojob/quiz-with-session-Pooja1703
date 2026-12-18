@@ -1,37 +1,8 @@
 
-let questions = [
-    {
-        question: "What is the capital of India?",
-        options: ["Mumbai", "Delhi", "Pune", "Chennai"],
-        answer: "Delhi"
-    },
-    {
-        question: "Which language is used for web development?",
-        options: ["JavaScript", "Python", "C", "Java"],
-        answer: "JavaScript"
-    },
-    {
-        question: "What is 5 + 5?",
-        options: ["8", "9", "10", "11"],
-        answer: "10"
-    },
-    {
-        question: "Which is a JavaScript framework?",
-        options: ["React", "HTML", "CSS", "SQL"],
-        answer: "React"
-    },
-    {
-        question: "Which tag is used for a heading in HTML?",
-        options: ["p", "h1", "div", "span"],
-        answer: "h1"
-    }
-];
-
 let container = document.getElementById("questions");
 let submit = document.getElementById("submit");
 let scoreDiv = document.getElementById("score");
 
-// Get previously saved progress
 let progress = JSON.parse(sessionStorage.getItem("progress")) || {};
 
 // Display questions
@@ -40,7 +11,6 @@ for (let i = 0; i < questions.length; i++) {
 
     let heading = document.createElement("h3");
     heading.innerText = questions[i].question;
-
     div.appendChild(heading);
 
     for (let j = 0; j < questions[i].options.length; j++) {
@@ -51,14 +21,12 @@ for (let i = 0; i < questions.length; i++) {
         radio.name = "question" + i;
         radio.value = questions[i].options[j];
 
-        // Restore previously selected answer
         if (progress[i] === radio.value) {
             radio.checked = true;
         }
 
         radio.addEventListener("change", function() {
             progress[i] = radio.value;
-
             sessionStorage.setItem("progress", JSON.stringify(progress));
         });
 
@@ -72,14 +40,14 @@ for (let i = 0; i < questions.length; i++) {
     container.appendChild(div);
 }
 
-// Display previously saved score
+// Restore saved score
 let savedScore = localStorage.getItem("score");
 
 if (savedScore !== null) {
     scoreDiv.innerText = "Your score is " + savedScore + " out of 5.";
 }
 
-// Submit quiz
+// Calculate score
 submit.addEventListener("click", function() {
     let score = 0;
 
